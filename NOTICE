@@ -1,0 +1,8 @@
+scylla-driver-stubs
+
+Stub declarations are adapted from scylla-driver 3.29.13 and the Cassandra
+Python driver from which it is derived. The corresponding upstream sources
+carry copyright notices from DataStax, Inc., ScyllaDB, and other contributors
+and are distributed under the Apache License, Version 2.0.
+
+This distribution contains modified type declarations for the upstream APIs.

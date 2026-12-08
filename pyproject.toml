@@ -1,0 +1,33 @@
+[project]
+name = "scylla-driver-stubs"
+version = "0.1.0"
+description = "PEP 561 type stubs for the ScyllaDB Python driver"
+readme = "README.md"
+authors = [
+    { name = "Spirit Pearce", email = "spirit.pearce@gmail.com" }
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["scylla-driver==3.29.13"]
+classifiers = [
+    "Typing :: Stubs Only",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "cassandra-stubs"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "numpy>=2.5.5",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+]
+
+[tool.uv.dependency-groups]
+dev = { requires-python = ">=3.14" }
