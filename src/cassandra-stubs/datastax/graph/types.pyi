@@ -48,6 +48,8 @@ class Path:
     def __repr__(self) -> str: ...
 
 class T:
+    id_: T
+    name_to_value: dict[str, T]
     name: Incomplete
     val: Incomplete
     id: Incomplete

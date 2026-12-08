@@ -59,6 +59,7 @@ class ContainerUpdateTypeMapMeta(type):
     def __init__(cls, name, bases, dct) -> None: ...
 
 class ContainerUpdateClause(AssignmentClause, metaclass=ContainerUpdateTypeMapMeta):
+    type_map: dict[type[columns.Column], type[ContainerUpdateClause]]
     previous: Incomplete
     _assignments: Incomplete
     _operation: Incomplete

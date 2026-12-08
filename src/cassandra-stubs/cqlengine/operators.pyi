@@ -12,6 +12,7 @@ class OpMapMeta(type):
     def __init__(cls, name, bases, dct) -> None: ...
 
 class BaseWhereOperator(BaseQueryOperator, metaclass=OpMapMeta):
+    opmap: dict[str, type[BaseWhereOperator]]
     @classmethod
     def get_operator(cls, symbol): ...
 

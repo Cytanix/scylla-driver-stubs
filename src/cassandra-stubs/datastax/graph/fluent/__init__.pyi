@@ -4,6 +4,8 @@ from cassandra.datastax.graph.query import _GraphSONContextRowFactory
 from collections.abc import Generator
 from gremlin_python.driver.remote_connection import RemoteConnection  # type: ignore[import-not-found, import-untyped]
 
+HAVE_GREMLIN: bool
+
 __all__ = ['BaseGraphRowFactory', 'graph_traversal_row_factory', 'graph_traversal_dse_object_row_factory', 'DSESessionRemoteGraphConnection', 'DseGraph']
 
 class BaseGraphRowFactory(_GraphSONContextRowFactory):
