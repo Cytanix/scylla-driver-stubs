@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright DataStax, Inc.
+#
+# Transformed into stub declarations from scylla-driver 3.29.13 by stubgen.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/datastax/graph/fluent/__init__.py
+
 from _typeshed import Incomplete
 from cassandra.datastax.graph.fluent.serializers import GremlinGraphSONReaderV2, GremlinGraphSONReaderV3
 from cassandra.datastax.graph.query import _GraphSONContextRowFactory

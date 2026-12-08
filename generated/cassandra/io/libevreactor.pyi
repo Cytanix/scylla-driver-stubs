@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright DataStax, Inc.
+#
+# Transformed into stub declarations from scylla-driver 3.29.13 by stubgen.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/io/libevreactor.py
+
 from _typeshed import Incomplete
 from cassandra import DependencyException as DependencyException
 from cassandra.connection import Connection as Connection, ConnectionShutdown as ConnectionShutdown, NONBLOCKING as NONBLOCKING, Timer as Timer, TimerManager as TimerManager

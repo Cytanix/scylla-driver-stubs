@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright 2026 ScyllaDB, Inc.
+#
+# Modified by Cytanix Ltd. for scylla-driver-stubs as typing-only declarations.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/driver_config.py
+
 from _typeshed import Incomplete
 from cassandra import ConsistencyLevel as ConsistencyLevel
 from cassandra.policies import ConstantReconnectionPolicy as ConstantReconnectionPolicy, ConstantSpeculativeExecutionPolicy as ConstantSpeculativeExecutionPolicy, DCAwareRoundRobinPolicy as DCAwareRoundRobinPolicy, DefaultLoadBalancingPolicy as DefaultLoadBalancingPolicy, DowngradingConsistencyRetryPolicy as DowngradingConsistencyRetryPolicy, ExponentialBackoffRetryPolicy as ExponentialBackoffRetryPolicy, ExponentialReconnectionPolicy as ExponentialReconnectionPolicy, FallthroughRetryPolicy as FallthroughRetryPolicy, NeverRetryPolicy as NeverRetryPolicy, NoSpeculativeExecutionPolicy as NoSpeculativeExecutionPolicy, RackAwareRoundRobinPolicy as RackAwareRoundRobinPolicy, RetryPolicy as RetryPolicy, RoundRobinPolicy as RoundRobinPolicy, TokenAwarePolicy as TokenAwarePolicy

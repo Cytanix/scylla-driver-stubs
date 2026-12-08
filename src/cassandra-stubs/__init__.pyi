@@ -1,3 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright DataStax, Inc.
+# Copyright (C) 2026 Cytanix Ltd. (original stub contributions only)
+#
+# Modified by Cytanix Ltd. for scylla-driver-stubs as typing-only declarations.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/__init__.py
+
 import logging
 from _typeshed import Incomplete
 from enum import Enum

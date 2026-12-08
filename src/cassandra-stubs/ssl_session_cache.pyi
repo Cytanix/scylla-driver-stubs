@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright 2026 ScyllaDB, Inc.
+#
+# Modified by Cytanix Ltd. for scylla-driver-stubs as typing-only declarations.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/ssl_session_cache.py
+
 from _typeshed import Incomplete
 
 class SSLSessionCache:

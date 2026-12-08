@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import sys
+from tarfile import open as open_tar
 from zipfile import ZipFile
 
 import pytest
@@ -39,8 +40,33 @@ def test_wheel_contains_only_stubs_and_metadata():
         assert all(name.startswith("cassandra-stubs/") or ".dist-info/" in name for name in archive.namelist())
         metadata = next(name for name in archive.namelist() if name.endswith(".dist-info/METADATA"))
         assert b"Requires-Dist: scylla-driver==3.29.13" in archive.read(metadata)
-        assert any(name.endswith(".dist-info/licenses/LICENSE") for name in archive.namelist())
-        assert any(name.endswith(".dist-info/licenses/NOTICE") for name in archive.namelist())
+        metadata_dir = metadata.rsplit("/", 1)[0]
+        assert b"License-Expression: Apache-2.0" in archive.read(metadata)
+        for filename in ("LICENSE", "NOTICE"):
+            assert archive.read(f"{metadata_dir}/licenses/{filename}") == (ROOT / filename).read_bytes()
+            assert f"License-File: {filename}".encode() in archive.read(metadata)
+        for source in STUBS.rglob("*.pyi"):
+            path = f"cassandra-stubs/{source.relative_to(STUBS).as_posix()}"
+            assert archive.read(path) == source.read_bytes()
+
+
+def test_source_distribution_retains_license_and_provenance():
+    sdists = list((ROOT / "dist").glob("scylla_driver_stubs-*.tar.gz"))
+    assert len(sdists) == 1
+    with open_tar(sdists[0], "r:gz") as archive:
+        prefix = sdists[0].name.removesuffix(".tar.gz")
+        for relative in ("LICENSE", "NOTICE", "docs/provenance.md", "docs/stub-provenance.tsv"):
+            member = archive.extractfile(f"{prefix}/{relative}")
+            assert member is not None
+            assert member.read() == (ROOT / relative).read_bytes()
+        for source in STUBS.rglob("*.pyi"):
+            path = source.relative_to(ROOT).as_posix()
+            member = archive.extractfile(f"{prefix}/{path}")
+            assert member is not None
+            content = member.read()
+            assert content == source.read_bytes()
+            assert content.startswith(b"# SPDX-License-Identifier: Apache-2.0\n")
+            assert b"# Modified by Cytanix Ltd." in content.partition(b"\n\n")[0]
 
 
 def test_runtime_and_installed_stub_wheel_are_separate():

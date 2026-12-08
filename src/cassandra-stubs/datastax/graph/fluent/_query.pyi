@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright DataStax, Inc.
+#
+# Modified by Cytanix Ltd. for scylla-driver-stubs as typing-only declarations.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/datastax/graph/fluent/_query.py
+
 from _typeshed import Incomplete
 from gremlin_python.structure.io.graphsonV2d0 import GraphSONWriter as GraphSONWriterV2  # type: ignore[import-not-found, import-untyped]
 from gremlin_python.structure.io.graphsonV3d0 import GraphSONWriter as GraphSONWriterV3  # type: ignore[import-not-found, import-untyped]

@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright 2020 ScyllaDB, Inc.
+#
+# Transformed into stub declarations from scylla-driver 3.29.13 by stubgen.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/lwt_info.py
+
 from _typeshed import Incomplete
 
 class _LwtInfo:

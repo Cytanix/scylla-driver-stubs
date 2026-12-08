@@ -1,3 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright DataStax, Inc.
+# Copyright (C) 2026 Cytanix Ltd. (original stub contributions only)
+#
+# Modified by Cytanix Ltd. for scylla-driver-stubs as typing-only declarations.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/datastax/graph/graphson.py
+
 from _typeshed import Incomplete
 
 __all__ = ['GraphSON1Serializer', 'GraphSON1Deserializer', 'GraphSON1TypeDeserializer', 'GraphSON2Serializer', 'GraphSON2Deserializer', 'GraphSON2Reader', 'GraphSON3Serializer', 'GraphSON3Deserializer', 'GraphSON3Reader', 'to_bigint', 'to_int', 'to_double', 'to_float', 'to_smallint', 'BooleanTypeIO', 'Int16TypeIO', 'Int32TypeIO', 'DoubleTypeIO', 'FloatTypeIO', 'UUIDTypeIO', 'BigDecimalTypeIO', 'DurationTypeIO', 'InetTypeIO', 'InstantTypeIO', 'LocalDateTypeIO', 'LocalTimeTypeIO', 'Int64TypeIO', 'BigIntegerTypeIO', 'LocalDateTypeIO', 'PolygonTypeIO', 'PointTypeIO', 'LineStringTypeIO', 'BlobTypeIO', 'GraphSON3Serializer', 'GraphSON3Deserializer', 'UserTypeIO', 'TypeWrapperTypeIO']

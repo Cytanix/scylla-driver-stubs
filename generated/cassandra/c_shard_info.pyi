@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright 2020 ScyllaDB, Inc.
+#
+# Transformed into stub declarations from scylla-driver 3.29.13 by stubgen.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/c_shard_info.pyx
+
 import _cython_3_3_1
 from _typeshed import Incomplete
 

@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# The corresponding source file has no file-level copyright notice.
+#
+# Transformed into stub declarations from scylla-driver 3.29.13 by stubgen.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/protocol_features.py
+
 from _typeshed import Incomplete
 from cassandra.lwt_info import _LwtInfo as _LwtInfo
 from cassandra.shard_info import _ShardingInfo as _ShardingInfo

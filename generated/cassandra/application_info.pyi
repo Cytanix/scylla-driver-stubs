@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright 2025 ScyllaDB, Inc.
+#
+# Transformed into stub declarations from scylla-driver 3.29.13 by stubgen.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/application_info.py
+
 class ApplicationInfoBase:
     def add_startup_options(self, options: dict[str, str]): ...
 

@@ -1,3 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright DataStax, Inc.
+# Copyright (C) 2026 Cytanix Ltd. (original stub contributions only)
+#
+# Modified by Cytanix Ltd. for scylla-driver-stubs as typing-only declarations.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/cqlengine/statements.py
+
 from _typeshed import Incomplete
 from cassandra.cqlengine import UnicodeMixin as UnicodeMixin, columns as columns
 from cassandra.cqlengine.functions import QueryValue as QueryValue

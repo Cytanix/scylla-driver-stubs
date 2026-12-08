@@ -4,15 +4,58 @@ version = "0.1.0"
 description = "PEP 561 type stubs for the ScyllaDB Python driver"
 readme = "README.md"
 authors = [
-    { name = "Spirit Pearce", email = "spirit.pearce@gmail.com" }
+    { name = "Cytanix Ltd.", email = "oss@cytanix.com" }
 ]
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 dependencies = ["scylla-driver==3.29.13"]
 classifiers = [
+    "Development Status :: 3 - Alpha",
+
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+
+    "Operating System :: OS Independent",
+
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+
+    "Topic :: Software Development",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Quality Assurance",
+
     "Typing :: Stubs Only",
 ]
+keywords = [
+    "scylladb",
+    "scylla",
+    "cassandra",
+    "scylla-driver",
+    "type-stubs",
+    "typing",
+    "mypy",
+    "pyright",
+    "pep561",
+    "pyi"
+]
+
+
+[project.urls]
+Homepage = "https://github.com/Cytanix/scylla-driver-stubs"
+Source = "https://github.com/Cytanix/scylla-driver-stubs"
+Issues = "https://github.com/Cytanix/scylla-driver-stubs/issues"
+Documentation = "https://github.com/Cytanix/scylla-driver-stubs#readme"
+Changelog = "https://github.com/Cytanix/scylla-driver-stubs/releases"
 
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]
@@ -20,6 +63,7 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-name = "cassandra-stubs"
+source-include = ["docs/provenance.md", "docs/stub-provenance.tsv"]
 
 [dependency-groups]
 dev = [

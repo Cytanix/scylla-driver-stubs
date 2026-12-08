@@ -1,3 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright DataStax, Inc.
+#
+# Transformed into stub declarations from scylla-driver 3.29.13 by stubgen.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/bytesio.pyx
+#   cassandra/bytesio.pxd
+
 import _cython_3_3_1
 from typing import ClassVar
 

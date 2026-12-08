@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright DataStax, Inc.
+#
+# Transformed into stub declarations from scylla-driver 3.29.13 by stubgen.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/cqlengine/connection.py
+
 from _typeshed import Incomplete
 from cassandra.cluster import Cluster as Cluster, NoHostAvailable as NoHostAvailable, UserTypeDoesNotExist as UserTypeDoesNotExist, _ConfigMode as _ConfigMode, _NOT_SET as _NOT_SET
 from cassandra.cqlengine import CQLEngineException as CQLEngineException

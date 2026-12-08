@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright DataStax, Inc.
+#
+# Transformed into stub declarations from scylla-driver 3.29.13 by stubgen.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/encoder.py
+
 from _typeshed import Incomplete
 from cassandra.util import Date as Date, LineString as LineString, OrderedDict as OrderedDict, OrderedMap as OrderedMap, OrderedMapSerializedKey as OrderedMapSerializedKey, Point as Point, Polygon as Polygon, Time as Time, sortedset as sortedset
 

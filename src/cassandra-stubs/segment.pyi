@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright DataStax, Inc.
+#
+# Modified by Cytanix Ltd. for scylla-driver-stubs as typing-only declarations.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/segment.py
+
 from _typeshed import Incomplete
 from cassandra import DriverException as DriverException
 from cassandra.marshal import int32_pack as int32_pack

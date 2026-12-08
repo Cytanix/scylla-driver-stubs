@@ -1,3 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright 2020 ScyllaDB, Inc.
+# Copyright (C) 2026 Cytanix Ltd. (original stub contributions only)
+#
+# Modified by Cytanix Ltd. for scylla-driver-stubs as typing-only declarations.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/shard_info.py
+
 from _typeshed import Incomplete
 from cassandra.murmur3 import INT64_MIN as INT64_MIN
 

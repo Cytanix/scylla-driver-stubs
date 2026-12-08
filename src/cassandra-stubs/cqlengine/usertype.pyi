@@ -1,3 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright DataStax, Inc.
+#
+# Modified by Cytanix Ltd. for scylla-driver-stubs as typing-only declarations.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/cqlengine/usertype.py
+
 from _typeshed import Incomplete
 from cassandra.cqlengine import CQLEngineException as CQLEngineException, columns as columns, models as models
 from cassandra.util import OrderedDict as OrderedDict

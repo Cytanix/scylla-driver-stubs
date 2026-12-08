@@ -57,3 +57,4 @@ original generation is preserved in `generated/cassandra/`; maintained
 stubs live in `src/cassandra-stubs/`.
 
 See [LICENSE](LICENSE) and [NOTICE](NOTICE) for licensing and attribution.
+See the [provenance audit](docs/provenance.md) for upstream source mappings and declaration origins.

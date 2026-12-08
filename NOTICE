@@ -1,8 +1,31 @@
 scylla-driver-stubs
+Copyright (C) 2026 Cytanix Ltd. (original stub contributions only)
 
-Stub declarations are adapted from scylla-driver 3.29.13 and the Cassandra
-Python driver from which it is derived. The corresponding upstream sources
-carry copyright notices from DataStax, Inc., ScyllaDB, and other contributors
-and are distributed under the Apache License, Version 2.0.
+This independent project provides Apache-2.0 type declarations for
+scylla-driver 3.29.13. The declarations were generated from or adapted
+to describe the ScyllaDB Python Driver, a fork of the DataStax Python
+Driver for Apache Cassandra. Cytanix Ltd. modified the maintained
+declarations for this stub distribution.
 
-This distribution contains modified type declarations for the upstream APIs.
+Applicable upstream copyright notices include:
+
+Copyright DataStax, Inc.
+Copyright 2020 ScyllaDB, Inc.
+Copyright 2025 ScyllaDB, Inc.
+Copyright 2026 ScyllaDB, Inc.
+
+Upstream credits cqlengine's original development to Blake Eggleston
+and Jon Haddad, with contributions from the community.
+
+The upstream C implementation behind cassandra.cmurmur3 credits the
+MIT-licensed python-smhasher project (https://github.com/phensley/python-smhasher):
+
+Copyright (c) 2011 Austin Appleby (Murmur3 routine)
+Copyright (c) 2011 Patrick Hensley (Python wrapper, packaging)
+Copyright DataStax (Minor modifications to match Cassandra's MM3 hashes)
+
+This distribution contains typing declarations for that API. The
+upstream Murmur3 implementation is supplied separately by scylla-driver.
+
+This project is independently maintained by Cytanix Ltd. and has no
+affiliation with or endorsement from ScyllaDB or DataStax.

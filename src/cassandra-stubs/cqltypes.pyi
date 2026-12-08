@@ -1,3 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Copyright DataStax, Inc.
+# Copyright (C) 2026 Cytanix Ltd. (original stub contributions only)
+#
+# Modified by Cytanix Ltd. for scylla-driver-stubs as typing-only declarations.
+# Upstream scylla-driver 3.29.13 source:
+#   cassandra/cqltypes.py
+
 from _typeshed import Incomplete
 from cassandra import util as util
 from cassandra.marshal import double_pack as double_pack, double_unpack as double_unpack, float_pack as float_pack, float_unpack as float_unpack, int16_pack as int16_pack, int16_unpack as int16_unpack, int32_pack as int32_pack, int32_unpack as int32_unpack, int64_pack as int64_pack, int64_unpack as int64_unpack, int8_pack as int8_pack, int8_unpack as int8_unpack, point_be as point_be, point_le as point_le, uint16_unpack as uint16_unpack, uint32_pack as uint32_pack, uint32_unpack as uint32_unpack, uvint_pack as uvint_pack, uvint_unpack as uvint_unpack, varint_pack as varint_pack, varint_unpack as varint_unpack, vints_pack as vints_pack, vints_unpack as vints_unpack
