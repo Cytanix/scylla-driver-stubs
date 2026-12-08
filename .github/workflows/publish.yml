@@ -23,6 +23,12 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --no-install-project
 
+      - name: Build distributions
+        run: uv build
+
+      - name: Install built wheel
+        run: uv pip install --no-deps dist/*.whl
+
       - name: Run tests
         run: uv run --no-sync pytest -q
 
@@ -31,9 +37,6 @@ jobs:
 
       - name: Verify runtime stubs
         run: uv run --no-sync python tools/check_stubtest.py
-
-      - name: Build distributions
-        run: uv build
 
       - name: Upload distributions
         uses: actions/upload-artifact@v4
