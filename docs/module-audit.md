@@ -36,7 +36,7 @@
 | `cassandra.datastax` | Python | Yes | Yes | OK | 0 / 0 | 0 / 0 | 0 / 0 |
 | `cassandra.datastax.cloud` | Python | Yes | Yes | OK | 4 / 4 | 6 / 6 | 0 / 0 |
 | `cassandra.datastax.graph` | Python | Yes | Yes | OK | 0 / 0 | 0 / 0 | 0 / 0 |
-| `cassandra.datastax.graph.fluent` | Python | Yes | Yes | OK | 0 / 0 | 1 / 1 | 0 / 0 |
+| `cassandra.datastax.graph.fluent` | Python | Yes | Yes | OK | 0 / 0 | 1 / 0 | 0 / 0 |
 | `cassandra.datastax.graph.fluent._predicates` | Python | Yes | Yes | ModuleNotFoundError | 0 / 0 | 0 / 0 | 0 / 0 |
 | `cassandra.datastax.graph.fluent._query` | Python | Yes | Yes | ModuleNotFoundError | 0 / 0 | 1 / 1 | 0 / 0 |
 | `cassandra.datastax.graph.fluent._serializers` | Python | Yes | Yes | ModuleNotFoundError | 0 / 0 | 0 / 0 | 0 / 0 |
@@ -93,7 +93,6 @@
 - `cassandra.datastax.cloud` (generated). Runtime names `parse_cloud_config`, `parse_metadata_info`, `read_cloud_config_from_zip`, `read_metadata_info` · Source definitions `DATASTAX_CLOUD_PRODUCT_TYPE`, `log`, `parse_cloud_config`, `parse_metadata_info`, `read_cloud_config_from_zip`, `read_metadata_info`
 - `cassandra.datastax.cloud` (shipping). Runtime names `parse_cloud_config`, `parse_metadata_info`, `read_cloud_config_from_zip`, `read_metadata_info` · Source definitions `DATASTAX_CLOUD_PRODUCT_TYPE`, `log`, `parse_cloud_config`, `parse_metadata_info`, `read_cloud_config_from_zip`, `read_metadata_info`
 - `cassandra.datastax.graph.fluent` (generated). Source definitions `HAVE_GREMLIN`
-- `cassandra.datastax.graph.fluent` (shipping). Source definitions `HAVE_GREMLIN`
 - `cassandra.datastax.graph.fluent._query` (generated). Source definitions `log`
 - `cassandra.datastax.graph.fluent._query` (shipping). Source definitions `log`
 - `cassandra.datastax.graph.graphson` (generated). Source definitions `MAX_INT32`, `MIN_INT32`, `log`

@@ -15,6 +15,13 @@ MODULES = [
     "c_shard_info",
     "cmurmur3",
     "cython_lz4",
+    "cqlengine",
+    "datastax.graph.graphson",
+    "datastax.graph.query",
+    "datastax.graph.types",
+    "io.asyncioreactor",
+    "io.libevreactor",
+    "row_parser",
 ]
 ALLOWLIST = Path(__file__).resolve().parents[1] / "tests" / "stubtest.allowlist"
 

@@ -50,20 +50,36 @@ driver build. The audit records failed imports for the optional Gremlin
 modules, column encryption, and the legacy asyncore reactor on the reference
 installation.
 
-## Check scope and remaining work
+## Verification status
 
-- Mypy checks the 78 shipping stub files. The independent consumer tests
-  also exercise wheel resolution and valid and invalid examples with strict
-  mypy and Pyright.
-- `stubtest` checks the six priority modules and four native modules
-  (`bytesio`, `c_shard_info`, `cmurmur3` and `cython_lz4`). The exact-symbol
-  allowlist documents class-level initialization placeholders and
-  Cython-generated serialization methods.
-- This is a partial PEP 561 package. Much of the per-member annotation work for
-  cqlengine, Graph, reactor internals, and Cython parsers is still provisional.
-  A full-tree Pyright authoring check and an all-module `stubtest` run are
-  outside the passing suite. Full-tree Pyright still reports incompatible
-  overrides on generated declarations in areas such as `cqltypes` and Graph.
-- Coverage reflects one Linux CPython 3.14 reference wheel. Database-backed
-  execution, optional extras, other platform wheels and runtime execution on
-  Python 3.10 through 3.13 have yet to be verified.
+| Status | API and verification scope |
+| --- | --- |
+| Fully verified within the recorded scope | The 78-file wheel inventory, PEP 561 package layout, Python 3.10 grammar, and installed package separation. Runtime smoke tests passed on Linux x86-64 for CPython 3.10–3.15 and PyPy 3.11.15 (pp73). The scoped runtime comparison passed for 27 modules, including cqlengine, the Graph query/types/GraphSON modules, asyncio and libev, and selected native helpers. |
+| Partially verified | External consumer checks cover typed model query chains, Graph settings/results, timer APIs and parser return types. Live database behaviour, broader cqlengine and Graph APIs, optional dependencies and parser internals have narrower coverage. AES column-encryption primitives passed with cryptography 51.0.1 on CPython 3.13. |
+| Intentionally unsupported | Cython-generated pickling hooks and C-only declarations are outside the maintained public stub surface. The asyncore reactor is unavailable on standard Python 3.12 and newer. Gremlin fluent APIs remain source-only declarations where the driver cannot load them. On CPython 3.13, both gremlinpython 3.7.4 and 3.8.3 fail to import the fluent API because the pinned driver imports `TraversalSideEffects`. |
+
+The workflow includes compatibility jobs for Linux x86-64 and ARM64,
+macOS Intel and ARM64, and Windows x86-64. Only Linux x86-64 was run locally.
+The pinned driver has pp73 PyPy wheels for Linux and macOS, and a pp80 wheel
+for Windows. PyPy 3.11.16 uses pp80; installation from a binary wheel on this
+Linux host requires the pp73 interpreter used in the passing smoke test.
+
+## Full-tree diagnostics
+
+The initial unfiltered `stubtest` run reported 386 diagnostics on the
+reference wheel. The final run reported 141. The
+[discrepancy ledger](discrepancies.md) classifies each remaining `stubtest`
+diagnostic and every full-tree Pyright diagnostic. Pyright analyzes all 78
+files and still flags 32 incompatible override diagnostics. These include
+source-defined CQL codec keyword names, GraphSON class-to-instance method
+overrides, metadata parser overrides, and the read-only bound statement
+routing key. The independent consumer tests pass strict Pyright checks.
+
+Regenerate the full report from the installed wheel. The first two commands
+return a nonzero status when they report discrepancies.
+
+```sh
+uv run --no-sync stubtest --concise cassandra > /tmp/scylla-stubtest.txt
+uv run --no-sync python tools/check_pyright.py > /tmp/scylla-pyright.json
+uv run --no-sync python tools/report_discrepancies.py /tmp/scylla-stubtest.txt /tmp/scylla-pyright.json > docs/discrepancies.md
+```

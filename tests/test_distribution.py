@@ -58,7 +58,7 @@ def test_runtime_and_installed_stub_wheel_are_separate():
 
 
 @pytest.mark.parametrize("checker", ["mypy", "pyright"])
-@pytest.mark.parametrize("filename", ["orders.py", "invalid_orders.py"])
+@pytest.mark.parametrize("filename", ["orders.py", "integrations.py", "invalid_orders.py"])
 def test_external_consumer(checker, filename, tmp_path):
     shutil.copy(ROOT / "tests" / "consumer" / filename, tmp_path)
     environment = {key: value for key, value in os.environ.items() if key not in {"MYPYPATH", "PYTHONPATH"}}
@@ -78,7 +78,7 @@ def test_external_consumer(checker, filename, tmp_path):
         error_line = rf"{filename}:(\d+):\d+ - error:"
     result = subprocess.run(command, cwd=tmp_path, env=environment, capture_output=True, text=True)
     output = result.stdout + result.stderr
-    if filename == "orders.py":
+    if filename != "invalid_orders.py":
         assert result.returncode == 0, output
     else:
         assert result.returncode == 1, output
@@ -108,3 +108,19 @@ def test_driver_api_smoke():
     write_string(stream, "orders")
     stream.seek(0)
     assert read_string(stream) == "orders"
+
+
+def test_native_parser_and_graph_smoke():
+    from cassandra.bytesio import BytesIOReader
+    from cassandra.cqltypes import Int32Type
+    from cassandra.policies import ColDesc
+    from cassandra.datastax.graph.query import GraphOptions, graph_result_row_factory
+    from cassandra.deserializers import make_deserializers
+    from cassandra.obj_parser import ListParser
+    from cassandra.parsing import ParseDesc
+
+    options = GraphOptions(graph_name="movies")
+    assert options.graph_name == b"movies"
+    assert graph_result_row_factory(["result"], [('{"result": 42}',)])[0].value == 42
+    desc = ParseDesc(["id"], [Int32Type], None, [ColDesc("ks", "tbl", "id")], make_deserializers([Int32Type]), 4)
+    assert ListParser().parse_rows(BytesIOReader(b"\x00\x00\x00\x00"), desc) == []

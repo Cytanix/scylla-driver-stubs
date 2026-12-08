@@ -1,0 +1,192 @@
+# Full-tree discrepancy ledger
+
+Reference run on Linux x86-64 CPython 3.14 with mypy 2.4.1 and Pyright 1.1.414.
+See [coverage notes](coverage.md) for the runtime and audit scope.
+
+## C introspection differs from the source signature (1)
+
+- `cassandra.io.libevwrapper.Loop.__init__` · is inconsistent, stub does not have *args parameter "args"
+
+## Class placeholders typed for initialized instances (36)
+
+- `cassandra.cluster.Cluster.metadata` · variable differs from runtime type None
+- `cassandra.cluster.ExecutionProfile.load_balancing_policy` · variable differs from runtime type None
+- `cassandra.cluster.ResponseFuture.attempted_hosts` · variable differs from runtime type None
+- `cassandra.cluster.ResponseFuture.row_factory` · variable differs from runtime type None
+- `cassandra.cluster.ResponseFuture.session` · variable differs from runtime type None
+- `cassandra.cluster.Session.cluster` · variable differs from runtime type None
+- `cassandra.metadata.ColumnMetadata.cql_type` · variable differs from runtime type None
+- `cassandra.metadata.ColumnMetadata.name` · variable differs from runtime type None
+- `cassandra.metadata.ColumnMetadata.table` · variable differs from runtime type None
+- `cassandra.metadata.KeyspaceMetadata.aggregates` · variable differs from runtime type None
+- `cassandra.metadata.KeyspaceMetadata.functions` · variable differs from runtime type None
+- `cassandra.metadata.KeyspaceMetadata.indexes` · variable differs from runtime type None
+- `cassandra.metadata.KeyspaceMetadata.name` · variable differs from runtime type None
+- `cassandra.metadata.KeyspaceMetadata.tables` · variable differs from runtime type None
+- `cassandra.metadata.KeyspaceMetadata.user_types` · variable differs from runtime type None
+- `cassandra.metadata.KeyspaceMetadata.views` · variable differs from runtime type None
+- `cassandra.metadata.Metadata.keyspaces` · variable differs from runtime type None
+- `cassandra.metadata.TableMetadata.clustering_key` · variable differs from runtime type None
+- `cassandra.metadata.TableMetadata.columns` · variable differs from runtime type None
+- `cassandra.metadata.TableMetadata.indexes` · variable differs from runtime type None
+- `cassandra.metadata.TableMetadata.keyspace_name` · variable differs from runtime type None
+- `cassandra.metadata.TableMetadata.name` · variable differs from runtime type None
+- `cassandra.metadata.TableMetadata.options` · variable differs from runtime type None
+- `cassandra.metadata.TableMetadata.partition_key` · variable differs from runtime type None
+- `cassandra.metadata.TableMetadata.triggers` · variable differs from runtime type None
+- `cassandra.metadata.TableMetadata.views` · variable differs from runtime type None
+- `cassandra.protocol.ResultMessage.kind` · variable differs from runtime type None
+- `cassandra.query.BatchStatement.batch_type` · variable differs from runtime type None
+- `cassandra.query.BoundStatement.prepared_statement` · variable differs from runtime type None
+- `cassandra.query.BoundStatement.values` · variable differs from runtime type None
+- `cassandra.query.PreparedStatement.protocol_version` · variable differs from runtime type None
+- `cassandra.query.PreparedStatement.query_id` · variable differs from runtime type None
+- `cassandra.query.PreparedStatement.query_string` · variable differs from runtime type None
+- `cassandra.query.QueryTrace.trace_id` · variable differs from runtime type None
+- `cassandra.query.TraceEvent.datetime` · variable differs from runtime type None
+- `cassandra.query.TraceEvent.source_elapsed` · variable differs from runtime type None
+
+## Conditional runtime or optional dependency (16)
+
+- `cassandra.column_encryption._policies` · failed to import. Maybe install the runtime package or alter PYTHONPATH? ModuleNotFoundError: No module named 'cryptography'
+- `cassandra.connection.decompress` · is not present at runtime
+- `cassandra.datastax.graph.fluent.BaseGraphRowFactory` · is not present at runtime
+- `cassandra.datastax.graph.fluent.DSESessionRemoteGraphConnection` · is not present at runtime
+- `cassandra.datastax.graph.fluent.DseGraph` · is not present at runtime
+- `cassandra.datastax.graph.fluent.__all__` · is not present at runtime
+- `cassandra.datastax.graph.fluent._predicates` · failed to import. Maybe install the runtime package or alter PYTHONPATH? ModuleNotFoundError: No module named 'gremlin_python'
+- `cassandra.datastax.graph.fluent._query` · failed to import. Maybe install the runtime package or alter PYTHONPATH? ModuleNotFoundError: No module named 'gremlin_python'
+- `cassandra.datastax.graph.fluent._serializers` · failed to import. Maybe install the runtime package or alter PYTHONPATH? ModuleNotFoundError: No module named 'gremlin_python'
+- `cassandra.datastax.graph.fluent.dse_graphson2_traversal_row_factory` · is not present at runtime
+- `cassandra.datastax.graph.fluent.dse_graphson3_traversal_row_factory` · is not present at runtime
+- `cassandra.datastax.graph.fluent.graph_traversal_dse_object_row_factory` · is not present at runtime
+- `cassandra.datastax.graph.fluent.graph_traversal_row_factory` · is not present at runtime
+- `cassandra.datastax.graph.fluent.gremlin_graphson2_traversal_row_factory` · is not present at runtime
+- `cassandra.datastax.graph.fluent.gremlin_graphson3_traversal_row_factory` · is not present at runtime
+- `cassandra.io.asyncorereactor` · failed to import. DependencyException: Unable to import asyncore module.  Note that this module has been removed in Python 3.12 so when using the driver with this version (or anything newer) you will need to use one of the other event loop implementations.
+
+## Driver inheritance uses incompatible overrides (32)
+
+- `cqltypes.pyi:106` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "truth"
+- `cqltypes.pyi:116` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "byts"
+- `cqltypes.pyi:125` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "var"
+- `cqltypes.pyi:133` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "byts"
+- `cqltypes.pyi:143` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "byts"
+- `cqltypes.pyi:153` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "byts"
+- `cqltypes.pyi:163` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "byts"
+- `cqltypes.pyi:173` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "byts"
+- `cqltypes.pyi:181` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "addr"
+- `cqltypes.pyi:198` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "v"
+- `cqltypes.pyi:212` · Method "serialize" overrides class "DateType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "v", override parameter is named "timeuuid"
+- `cqltypes.pyi:232` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "byts"
+- `cqltypes.pyi:248` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "duration"
+- `cqltypes.pyi:257` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "ustr"
+- `cqltypes.pyi:267` · Method "deserialize" overrides class "_CassandraType" in an incompatible manner Base method is declared as a staticmethod but override is not Positional parameter count mismatch; base method has 2, but override has 3 Parameter 2 name mismatch: base parameter is named "protocol_version", override parameter is named "byts"
+- `cqltypes.pyi:269` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Base method is declared as a staticmethod but override is not Positional parameter count mismatch; base method has 2, but override has 3 Parameter 2 name mismatch: base parameter is named "protocol_version", override parameter is named "val"
+- `cqltypes.pyi:319` · Method "apply_parameters" overrides class "_CassandraType" in an incompatible manner Parameter 3 mismatch: base parameter has default argument value, override parameter does not
+- `cqltypes.pyi:428` · Method "deserialize" overrides class "_CassandraType" in an incompatible manner Base method is declared as a staticmethod but override is not Positional parameter count mismatch; base method has 2, but override has 3 Parameter 2 name mismatch: base parameter is named "protocol_version", override parameter is named "byts"
+- `cqltypes.pyi:430` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Base method is declared as a staticmethod but override is not Positional parameter count mismatch; base method has 2, but override has 3 Parameter 2 name mismatch: base parameter is named "protocol_version", override parameter is named "v"
+- `cqltypes.pyi:440` · Method "apply_parameters" overrides class "_CassandraType" in an incompatible manner Parameter 2 name mismatch: base parameter is named "subtypes", override parameter is named "params" Parameter 3 mismatch: base parameter has default argument value, override parameter does not
+- `cqltypes.pyi:442` · Method "deserialize" overrides class "_CassandraType" in an incompatible manner Base method is declared as a staticmethod but override is not Positional parameter count mismatch; base method has 2, but override has 3 Parameter 2 name mismatch: base parameter is named "protocol_version", override parameter is named "byts"
+- `cqltypes.pyi:444` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Base method is declared as a staticmethod but override is not Positional parameter count mismatch; base method has 2, but override has 3 Parameter 2 name mismatch: base parameter is named "protocol_version", override parameter is named "v"
+- `cqltypes.pyi:88` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "dec"
+- `cqltypes.pyi:96` · Method "serialize" overrides class "_CassandraType" in an incompatible manner Parameter 1 name mismatch: base parameter is named "val", override parameter is named "uuid"
+- `datastax/graph/graphson.pyi:364` · Method "serialize" overrides class "_BaseGraphSONSerializer" in an incompatible manner Base method is declared as a classmethod but override is not
+- `datastax/graph/graphson.pyi:394` · Method "get_serializer" overrides class "_BaseGraphSONSerializer" in an incompatible manner Base method is declared as a classmethod but override is not
+- `metadata.pyi:511` · Method "_build_aggregate" overrides class "SchemaParserV22" in an incompatible manner Base method is declared as a classmethod but override is not Positional parameter count mismatch; base method has 2, but override has 1 Parameter 1 name mismatch: base parameter is named "cls", override parameter is named "aggregate_row" Parameter 2 mismatch: base parameter "aggregate_row" is keyword parameter, override parameter is position-only
+- `metadata.pyi:524` · Method "_build_column_metadata" overrides class "SchemaParserV22" in an incompatible manner Base method is declared as a classmethod but override is not Positional parameter count mismatch; base method has 3, but override has 2 Parameter 1 name mismatch: base parameter is named "cls", override parameter is named "table_metadata" Parameter 2 name mismatch: base parameter is named "table_metadata", override parameter is named "row" Parameter 3 mismatch: base parameter "row" is keyword parameter, override parameter is position-only
+- `metadata.pyi:526` · Method "_build_index_metadata" overrides class "SchemaParserV22" in an incompatible manner Parameter 1 name mismatch: base parameter is named "column_metadata", override parameter is named "table_metadata"
+- `metadata.pyi:672` · Method "after_table_cql" overrides class "TableExtensionInterface" in an incompatible manner Positional parameter count mismatch; base method has 3, but override has 4 Parameter 2 name mismatch: base parameter is named "ext_key", override parameter is named "table_meta" Parameter 3 name mismatch: base parameter is named "ext_blob", override parameter is named "ext_key"
+- `query.pyi:218` · "routing_key" incorrectly overrides property of same name in class "Statement" Property method "fdel" is missing in override
+- `query.pyi:218` · "routing_key" incorrectly overrides property of same name in class "Statement" Property method "fset" is missing in override
+
+## Intentionally unsupported Cython serialization hooks (88)
+
+- `cassandra.bytesio.BytesIOReader.__reduce_cython__` · is not present in stub
+- `cassandra.bytesio.BytesIOReader.__setstate_cython__` · is not present in stub
+- `cassandra.c_shard_info.ShardingInfo.__reduce_cython__` · is not present in stub
+- `cassandra.c_shard_info.ShardingInfo.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesAsciiType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesAsciiType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesBooleanType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesBooleanType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesByteType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesByteType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesBytesType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesBytesType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesBytesTypeByteArray.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesBytesTypeByteArray.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesCompositeType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesCompositeType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesCounterColumnType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesCounterColumnType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesDateType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesDateType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesDecimalType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesDecimalType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesDoubleType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesDoubleType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesDynamicCompositeType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesDynamicCompositeType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesFloatType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesFloatType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesFrozenType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesFrozenType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesInetAddressType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesInetAddressType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesInt32Type.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesInt32Type.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesIntegerType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesIntegerType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesListType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesListType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesLongType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesLongType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesMapType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesMapType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesReversedType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesReversedType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesSetType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesSetType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesShortType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesShortType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesSimpleDateType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesSimpleDateType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesTimeType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesTimeType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesTupleType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesTupleType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesUTF8Type.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesUTF8Type.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesUUIDType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesUUIDType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesUserType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesUserType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.DesVarcharType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.DesVarcharType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.Deserializer.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.Deserializer.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.GenericDeserializer.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.GenericDeserializer.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.TimeUUIDType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.TimeUUIDType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers.TimestampType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers.TimestampType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers._DesParameterizedType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers._DesParameterizedType.__setstate_cython__` · is not present in stub
+- `cassandra.deserializers._DesSingleParamType.__reduce_cython__` · is not present in stub
+- `cassandra.deserializers._DesSingleParamType.__setstate_cython__` · is not present in stub
+- `cassandra.numpy_parser.NumpyParser.__reduce_cython__` · is not present in stub
+- `cassandra.numpy_parser.NumpyParser.__setstate_cython__` · is not present in stub
+- `cassandra.obj_parser.LazyParser.__reduce_cython__` · is not present in stub
+- `cassandra.obj_parser.LazyParser.__setstate_cython__` · is not present in stub
+- `cassandra.obj_parser.ListParser.__reduce_cython__` · is not present in stub
+- `cassandra.obj_parser.ListParser.__setstate_cython__` · is not present in stub
+- `cassandra.obj_parser.TupleRowParser.__reduce_cython__` · is not present in stub
+- `cassandra.obj_parser.TupleRowParser.__setstate_cython__` · is not present in stub
+- `cassandra.parsing.ColumnParser.__reduce_cython__` · is not present in stub
+- `cassandra.parsing.ColumnParser.__setstate_cython__` · is not present in stub
+- `cassandra.parsing.ParseDesc.__reduce_cython__` · is not present in stub
+- `cassandra.parsing.ParseDesc.__setstate_cython__` · is not present in stub
+- `cassandra.parsing.RowParser.__reduce_cython__` · is not present in stub
+- `cassandra.parsing.RowParser.__setstate_cython__` · is not present in stub
