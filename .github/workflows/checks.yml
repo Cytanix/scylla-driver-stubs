@@ -51,5 +51,5 @@ jobs:
           version: '0.13.1'
       - run: uv build --python 3.14
       - run: uv venv --python "${{ matrix.python }}" .runtime
-      - run: uv pip install --only-binary :all: --python .runtime "dist/"*.whl
+      - run: 'uv pip install --only-binary :all: --python .runtime "dist/"*.whl'
       - run: uv run --no-project --python .runtime tools/check_runtime.py
