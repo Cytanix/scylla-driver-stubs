@@ -64,10 +64,12 @@ class _CassandraType(metaclass=CassandraTypeType):
     def cass_parameterized_type(cls, full: bool = False): ...
     @classmethod
     def serial_size(cls) -> None: ...
+    cassname: str
 CassandraType = _CassandraType
 
 class _UnrecognizedType(_CassandraType):
     num_subtypes: int | str
+    cassname: str
 
 def mkUnrecognizedType(casstypename): ...
 
@@ -76,6 +78,7 @@ class BytesType(_CassandraType):
     empty_binary_ok: bool
     @staticmethod
     def serialize(val, protocol_version): ...
+    cassname: str
 
 class DecimalType(_CassandraType):
     typename: str
@@ -83,6 +86,7 @@ class DecimalType(_CassandraType):
     def deserialize(byts, protocol_version): ...
     @staticmethod
     def serialize(dec, protocol_version): ...
+    cassname: str
 
 class UUIDType(_CassandraType):
     typename: str
@@ -92,6 +96,7 @@ class UUIDType(_CassandraType):
     def serialize(uuid, protocol_version): ...
     @classmethod
     def serial_size(cls): ...
+    cassname: str
 
 class BooleanType(_CassandraType):
     typename: str
@@ -101,6 +106,7 @@ class BooleanType(_CassandraType):
     def serialize(truth, protocol_version): ...
     @classmethod
     def serial_size(cls): ...
+    cassname: str
 
 class ByteType(_CassandraType):
     typename: str
@@ -108,6 +114,7 @@ class ByteType(_CassandraType):
     def deserialize(byts, protocol_version): ...
     @staticmethod
     def serialize(byts, protocol_version): ...
+    cassname: str
 
 class AsciiType(_CassandraType):
     typename: str
@@ -116,6 +123,7 @@ class AsciiType(_CassandraType):
     def deserialize(byts, protocol_version): ...
     @staticmethod
     def serialize(var, protocol_version): ...
+    cassname: str
 
 class FloatType(_CassandraType):
     typename: str
@@ -125,6 +133,7 @@ class FloatType(_CassandraType):
     def serialize(byts, protocol_version): ...
     @classmethod
     def serial_size(cls): ...
+    cassname: str
 
 class DoubleType(_CassandraType):
     typename: str
@@ -134,6 +143,7 @@ class DoubleType(_CassandraType):
     def serialize(byts, protocol_version): ...
     @classmethod
     def serial_size(cls): ...
+    cassname: str
 
 class LongType(_CassandraType):
     typename: str
@@ -143,6 +153,7 @@ class LongType(_CassandraType):
     def serialize(byts, protocol_version): ...
     @classmethod
     def serial_size(cls): ...
+    cassname: str
 
 class Int32Type(_CassandraType):
     typename: str
@@ -152,6 +163,7 @@ class Int32Type(_CassandraType):
     def serialize(byts, protocol_version): ...
     @classmethod
     def serial_size(cls): ...
+    cassname: str
 
 class IntegerType(_CassandraType):
     typename: str
@@ -159,6 +171,7 @@ class IntegerType(_CassandraType):
     def deserialize(byts, protocol_version): ...
     @staticmethod
     def serialize(byts, protocol_version): ...
+    cassname: str
 
 class InetAddressType(_CassandraType):
     typename: str
@@ -166,9 +179,11 @@ class InetAddressType(_CassandraType):
     def deserialize(byts, protocol_version): ...
     @staticmethod
     def serialize(addr, protocol_version): ...
+    cassname: str
 
 class CounterColumnType(LongType):
     typename: str
+    cassname: str
 
 cql_timestamp_formats: Incomplete
 _have_warned_about_timestamps: bool
@@ -183,8 +198,10 @@ class DateType(_CassandraType):
     def serialize(v, protocol_version): ...
     @classmethod
     def serial_size(cls): ...
+    cassname: str
 
-class TimestampType(DateType): ...
+class TimestampType(DateType):
+    cassname: str
 
 class TimeUUIDType(DateType):
     typename: str
@@ -195,6 +212,7 @@ class TimeUUIDType(DateType):
     def serialize(timeuuid, protocol_version): ...
     @classmethod
     def serial_size(cls): ...
+    cassname: str
 
 class SimpleDateType(_CassandraType):
     typename: str
@@ -204,6 +222,7 @@ class SimpleDateType(_CassandraType):
     def deserialize(byts, protocol_version): ...
     @staticmethod
     def serialize(val, protocol_version): ...
+    cassname: str
 
 class ShortType(_CassandraType):
     typename: str
@@ -211,6 +230,7 @@ class ShortType(_CassandraType):
     def deserialize(byts, protocol_version): ...
     @staticmethod
     def serialize(byts, protocol_version): ...
+    cassname: str
 
 class TimeType(_CassandraType):
     typename: str
@@ -218,6 +238,7 @@ class TimeType(_CassandraType):
     def deserialize(byts, protocol_version): ...
     @staticmethod
     def serialize(val, protocol_version): ...
+    cassname: str
 
 class DurationType(_CassandraType):
     typename: str
@@ -225,6 +246,7 @@ class DurationType(_CassandraType):
     def deserialize(byts, protocol_version): ...
     @staticmethod
     def serialize(duration, protocol_version): ...
+    cassname: str
 
 class UTF8Type(_CassandraType):
     typename: str
@@ -233,9 +255,11 @@ class UTF8Type(_CassandraType):
     def deserialize(byts, protocol_version): ...
     @staticmethod
     def serialize(ustr, protocol_version): ...
+    cassname: str
 
 class VarcharType(UTF8Type):
     typename: str
+    cassname: str
 
 class _ParameterizedType(_CassandraType):
     num_subtypes: int | str
@@ -243,22 +267,26 @@ class _ParameterizedType(_CassandraType):
     def deserialize(cls, byts, protocol_version): ...
     @classmethod
     def serialize(cls, val, protocol_version): ...
+    cassname: str
 
 class _SimpleParameterizedType(_ParameterizedType):
     @classmethod
     def deserialize_safe(cls, byts, protocol_version): ...
     @classmethod
     def serialize_safe(cls, items, protocol_version): ...
+    cassname: str
 
 class ListType(_SimpleParameterizedType):
     typename: str
     num_subtypes: int | str
     adapter = list
+    cassname: str
 
 class SetType(_SimpleParameterizedType):
     typename: str
     num_subtypes: int | str
     adapter: Incomplete
+    cassname: str
 
 class MapType(_ParameterizedType):
     typename: str
@@ -267,6 +295,7 @@ class MapType(_ParameterizedType):
     def deserialize_safe(cls, byts, protocol_version): ...
     @classmethod
     def serialize_safe(cls, themap, protocol_version): ...
+    cassname: str
 
 class TupleType(_ParameterizedType):
     typename: str
@@ -276,6 +305,7 @@ class TupleType(_ParameterizedType):
     def serialize_safe(cls, val, protocol_version): ...
     @classmethod
     def cql_parameterized_type(cls): ...
+    cassname: str
 
 class UserType(TupleType):
     typename: str
@@ -297,6 +327,7 @@ class UserType(TupleType):
     def _make_registered_udt_namedtuple(cls, keyspace, name, field_names): ...
     @classmethod
     def _make_udt_tuple_type(cls, name, field_names): ...
+    cassname: str
 
 class CompositeType(_ParameterizedType):
     typename: str
@@ -304,14 +335,17 @@ class CompositeType(_ParameterizedType):
     def cql_parameterized_type(cls): ...
     @classmethod
     def deserialize_safe(cls, byts, protocol_version): ...
+    cassname: str
 
 class DynamicCompositeType(_ParameterizedType):
     typename: str
     @classmethod
     def cql_parameterized_type(cls): ...
+    cassname: str
 
 class ColumnToCollectionType(_ParameterizedType):
     typename: str
+    cassname: str
 
 class ReversedType(_ParameterizedType):
     typename: str
@@ -320,6 +354,7 @@ class ReversedType(_ParameterizedType):
     def deserialize_safe(cls, byts, protocol_version): ...
     @classmethod
     def serialize_safe(cls, val, protocol_version): ...
+    cassname: str
 
 class FrozenType(_ParameterizedType):
     typename: str
@@ -328,6 +363,7 @@ class FrozenType(_ParameterizedType):
     def deserialize_safe(cls, byts, protocol_version): ...
     @classmethod
     def serialize_safe(cls, val, protocol_version): ...
+    cassname: str
 
 def is_counter_type(t): ...
 def cql_typename(casstypename): ...
@@ -344,6 +380,7 @@ class PointType(CassandraType):
     def serialize(val, protocol_version): ...
     @staticmethod
     def deserialize(byts, protocol_version): ...
+    cassname: str
 
 class LineStringType(CassandraType):
     typename: str
@@ -352,6 +389,7 @@ class LineStringType(CassandraType):
     def serialize(val, protocol_version): ...
     @staticmethod
     def deserialize(byts, protocol_version): ...
+    cassname: str
 
 class PolygonType(CassandraType):
     typename: str
@@ -361,6 +399,7 @@ class PolygonType(CassandraType):
     def serialize(val, protocol_version): ...
     @staticmethod
     def deserialize(byts, protocol_version): ...
+    cassname: str
 
 class BoundKind:
     SINGLE_DATE: str
@@ -389,6 +428,7 @@ class DateRangeType(CassandraType):
     def deserialize(cls, byts, protocol_version): ...
     @classmethod
     def serialize(cls, v, protocol_version): ...
+    cassname: str
 
 class VectorType(_CassandraType):
     typename: str
@@ -404,3 +444,6 @@ class VectorType(_CassandraType):
     def serialize(cls, v, protocol_version): ...
     @classmethod
     def cql_parameterized_type(cls): ...
+    cassname: str
+
+__test__: dict[str, object]

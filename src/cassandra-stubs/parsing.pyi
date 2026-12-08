@@ -1,25 +1,31 @@
-from _typeshed import Incomplete
-from typing import ClassVar
+from collections.abc import Iterable, Sequence
+from cassandra.bytesio import BytesIOReader
+from cassandra.cqltypes import _CassandraType
+from cassandra.policies import ColDesc, ColumnEncryptionPolicy
+from typing_extensions import Buffer, disjoint_base
 
 __test__: dict
 
+@disjoint_base
 class ColumnParser:
-    @classmethod
-    def __init__(cls, *args, **kwargs) -> None: ...
-    def parse_rows(self, *args, **kwargs): ...
+    def parse_rows(self, reader: BytesIOReader, desc: ParseDesc) -> Iterable[object]: ...
     def __reduce__(self): ...
 
+@disjoint_base
 class ParseDesc:
-    coldescs: Incomplete
-    colnames: Incomplete
-    coltypes: Incomplete
-    column_encryption_policy: Incomplete
-    protocol_version: Incomplete
-    def __init__(self, *args, **kwargs) -> None: ...
+    coldescs: list[ColDesc]
+    colnames: Sequence[str]
+    coltypes: Sequence[type[_CassandraType]]
+    column_encryption_policy: ColumnEncryptionPolicy | None
+    protocol_version: int
+    def __init__(
+        self, colnames: Sequence[str], coltypes: Sequence[type[_CassandraType]],
+        column_encryption_policy: ColumnEncryptionPolicy | None, coldescs: list[ColDesc],
+        deserializers: Buffer, protocol_version: int,
+    ) -> None: ...
     def __reduce__(self): ...
 
+@disjoint_base
 class RowParser:
-    @classmethod
-    def __init__(cls, *args, **kwargs) -> None: ...
-    def unpack_row(self, *args, **kwargs): ...
+    def unpack_row(self, reader: BytesIOReader, desc: ParseDesc) -> object: ...
     def __reduce__(self): ...
