@@ -1,6 +1,6 @@
 [project]
 name = "scylla-driver-stubs"
-version = "0.1.0"
+version = "0.1.1"
 description = "PEP 561 type stubs for the ScyllaDB Python driver"
 readme = "README.md"
 authors = [
